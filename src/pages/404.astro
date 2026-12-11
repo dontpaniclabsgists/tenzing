@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Tenzing">
+  <section class="section">
+    <div class="wrap notfound">
+      <h1>We can’t find that page</h1>
+      <p>The page may have moved when we rebuilt the site.</p>
+      <p><a class="btn" href="/">Go to the Tenzing home page</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notfound { text-align: center; min-height: 40vh; display: grid; align-content: center; }
+  .notfound h1 { font-size: 2rem; }
+</style>

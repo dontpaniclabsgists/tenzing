@@ -1,0 +1,26 @@
+{
+  "name": "tenzing-site",
+  "version": "1.0.0",
+  "description": "tenzing.team rebuilt in Astro",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch-assets": "bash scripts/fetch-assets.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dontpaniclabsgists/tenzing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dontpaniclabsgists/tenzing/issues"
+  },
+  "homepage": "https://github.com/dontpaniclabsgists/tenzing#readme",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/open-sans": "^5.3.1",
+    "astro": "^7.5.0"
+  },
+  "private": true,
+  "type": "module"
+}

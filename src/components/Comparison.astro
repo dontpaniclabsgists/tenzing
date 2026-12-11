@@ -1,0 +1,49 @@
+---
+import { comparison } from '../data/site';
+// The comparison matrix is a dense image with small type. On a phone it shrinks
+// to about a third of its size and can't be read, so phones get a clear
+// "open full size" button, and the lightbox lets people pinch and pan.
+---
+<section class="section comparison" aria-labelledby="comparison-heading">
+  <div class="wrap comparison__grid">
+    <div class="comparison__text">
+      <h2 id="comparison-heading">{comparison.heading}</h2>
+      {comparison.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <figure class="comparison__media">
+      <a href={comparison.image.src} class="comparison__link" data-lightbox data-lightbox-wide aria-label="Open the full comparison chart">
+        <img
+          src={comparison.image.src}
+          alt="Chart comparing Tenzing features with project management tools across alignment, impact of change, decision making, and trust"
+          width={comparison.image.width}
+          height={comparison.image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>
+        <a href={comparison.image.src} class="btn comparison__open" data-lightbox data-lightbox-wide>
+          Open full-size chart
+        </a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .comparison__grid { display: grid; gap: 28px; }
+  .comparison h2 { font-size: 1.6rem; text-align: center; }
+  .comparison__media { margin: 0; }
+  .comparison__link { display: block; cursor: zoom-in; }
+  .comparison__link img { width: 100%; }
+  .comparison figcaption { margin-top: 16px; text-align: center; }
+  .comparison__open { width: 100%; max-width: 280px; }
+
+  @media (min-width: 900px) {
+    .comparison__grid { grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; }
+    .comparison h2 { text-align: left; font-size: 1.75rem; }
+    .comparison__text p { font-size: 1.1rem; }
+    /* Big enough to read on desktop; the button is only needed on phones. */
+    .comparison figcaption { display: none; }
+  }
+</style>

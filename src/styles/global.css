@@ -1,0 +1,134 @@
+/*
+  Tenzing site styles. Written phone-first: base rules target small screens,
+  and min-width media queries add the tablet and desktop layouts.
+  Breakpoints: 600px (large phone / small tablet), 900px (tablet / desktop), 1200px (wide).
+*/
+
+:root {
+  --green: #6cb144;
+  --green-dark: #5a9a36;
+  --navy: #304067;
+  --ink: #333333;
+  --text: #666666;
+  --line: #e5e5e5;
+  --tint: #f7f7f7;
+  --white: #ffffff;
+
+  --font-head: 'Montserrat', Helvetica, Arial, sans-serif;
+  --font-body: 'Open Sans', Helvetica, Arial, sans-serif;
+
+  --wrap: 1080px;
+  --gutter: 20px;
+  --section-pad: 48px;
+  --header-h: 64px;
+  --radius: 4px;
+}
+
+@media (min-width: 600px) {
+  :root { --gutter: 32px; }
+}
+@media (min-width: 900px) {
+  :root { --section-pad: 72px; --header-h: 88px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* Keeps "#requestmeeting" and other jumps clear of the sticky header. */
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+  /* Stops sideways wobble on phones if any child is a pixel too wide. */
+  overflow-x: clip;
+}
+@media (min-width: 900px) { body { font-size: 17px; } }
+
+body.no-scroll { overflow: hidden; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+  overflow-wrap: break-word;
+}
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section-pad); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px; top: -60px;
+  z-index: 200;
+  background: var(--navy);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; color: var(--white); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* comfortable tap target */
+  padding: 8px 20px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--green);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--green-dark); border-color: var(--green-dark); color: var(--white); }
+.btn--outline-light { background: transparent; border-color: var(--white); }
+.btn--outline-light:hover { background: var(--white); color: var(--green); border-color: var(--white); }
+@media (min-width: 900px) { .btn { font-size: 16px; padding: 10px 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

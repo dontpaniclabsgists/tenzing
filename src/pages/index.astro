@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import Comparison from '../components/Comparison.astro';
+import Pricing from '../components/Pricing.astro';
+import AboutDpl from '../components/AboutDpl.astro';
+import { ctaBands, features, photoBands } from '../data/site';
+
+const [alignFeature, quantifyFeature, decisionFeature, trustFeature] = features;
+---
+<Base>
+  <Hero />
+  <Intro />
+  <CtaBand {...ctaBands[0]} />
+
+  <div class="features">
+    <FeatureRow feature={alignFeature} />
+    <FeatureRow feature={quantifyFeature} />
+  </div>
+
+  <PhotoBand
+    src={photoBands.compass}
+    alt="A hand holds a compass in front of a canyon"
+    mobileFocus="50% 45%"
+    desktopFocus="50% 45%"
+  />
+  <CtaBand {...ctaBands[1]} />
+
+  <div class="features">
+    <FeatureRow feature={decisionFeature} />
+    <FeatureRow feature={trustFeature} />
+  </div>
+
+  <CtaBand {...ctaBands[2]} />
+  <Comparison />
+
+  <PhotoBand
+    src={photoBands.summit}
+    alt="A team celebrates together on a cliff top"
+    mobileFocus="78% 40%"
+    desktopFocus="50% 40%"
+  />
+  <Pricing />
+  <AboutDpl />
+</Base>
+
+<style>
+  .features { padding-block: 16px; }
+  @media (min-width: 900px) { .features { padding-block: 24px; } }
+</style>

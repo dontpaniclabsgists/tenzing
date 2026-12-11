@@ -1,0 +1,29 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  /** object-position on phones, where the photo is cropped hardest */
+  mobileFocus?: string;
+  /** object-position on wider screens */
+  desktopFocus?: string;
+}
+const { src, alt, mobileFocus = '50% 50%', desktopFocus = '50% 50%' } = Astro.props;
+---
+<div class="photo-band" style={`--focus-m:${mobileFocus};--focus-d:${desktopFocus}`}>
+  <img src={src} alt={alt} width="2000" height="1571" loading="lazy" decoding="async" />
+</div>
+
+<style>
+  .photo-band img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: var(--focus-m);
+  }
+  @media (min-width: 600px) {
+    .photo-band img { aspect-ratio: 16 / 9; object-position: var(--focus-d); }
+  }
+  @media (min-width: 900px) {
+    .photo-band img { aspect-ratio: auto; height: min(600px, 46vw); }
+  }
+</style>

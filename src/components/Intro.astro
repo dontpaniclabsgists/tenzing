@@ -1,0 +1,61 @@
+---
+import { intro } from '../data/site';
+---
+<section class="section intro" aria-labelledby="intro-heading">
+  <div class="wrap intro__grid">
+    <div class="intro__lead">
+      <h2 id="intro-heading">{intro.heading}</h2>
+      <p class="intro__sub">{intro.subheading}</p>
+      <p><strong>{intro.lead}</strong> {intro.body}</p>
+      <img
+        src={intro.image.src}
+        alt={intro.image.alt}
+        width={intro.image.width}
+        height={intro.image.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <ul class="badges" role="list">
+      {intro.badges.map((b) => (
+        <li class="badge">
+          <img src={b.icon} alt={b.alt} width="64" height="64" loading="lazy" decoding="async" />
+          <div>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .intro__grid { display: grid; gap: 40px; }
+
+  .intro__lead { text-align: center; }
+  .intro h2 { color: var(--green); font-weight: 600; font-size: 1.75rem; margin-bottom: 0.15em; }
+  .intro__sub { font-family: var(--font-head); font-size: 1.15rem; color: var(--ink); margin-bottom: 1em; }
+  .intro__lead img { margin: 24px auto 0; width: 100%; max-width: 420px; }
+
+  .badges { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .badge { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+  .badge img { width: 56px; height: 56px; }
+  .badge h3 { font-size: 1.2rem; margin-bottom: 0.25em; }
+  .badge p { font-size: 0.98rem; }
+
+  @media (min-width: 600px) {
+    .badges { grid-template-columns: 1fr 1fr; gap: 32px 28px; }
+  }
+
+  @media (min-width: 900px) {
+    .intro__grid { grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+    .intro__lead { text-align: left; }
+    .intro__lead img { margin-left: 0; }
+    .badges { grid-template-columns: 1fr; gap: 28px; }
+    .badge { grid-template-columns: 64px 1fr; gap: 20px; }
+    .badge img { width: 64px; height: 64px; }
+    .badge h3 { font-size: 1.4rem; }
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+// Small consent banner. Google Tag Manager and GA4 load only after "Accept".
+// The choice is saved in the visitor's browser (localStorage).
+interface Props {
+  gtmId?: string;
+  ga4Id?: string;
+}
+const { gtmId = '', ga4Id = '' } = Astro.props;
+---
+<div class="consent" data-consent hidden role="region" aria-label="Cookie choice">
+  <p>We use cookies to understand how people use this site. Is that okay with you?</p>
+  <div class="consent__actions">
+    <button type="button" class="btn consent__yes" data-consent-choice="accept">Accept</button>
+    <button type="button" class="btn consent__no" data-consent-choice="refuse">No thanks</button>
+  </div>
+</div>
+
+<script define:vars={{ gtmId, ga4Id }}>
+  const KEY = 'tenzing-consent';
+  const banner = document.querySelector('[data-consent]');
+
+  function loadAnalytics() {
+    if (window.__tenzingAnalytics) return;
+    window.__tenzingAnalytics = true;
+    window.dataLayer = window.dataLayer || [];
+    if (gtmId) {
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+      document.head.appendChild(s);
+    }
+    if (ga4Id) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+      document.head.appendChild(s);
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ga4Id);
+    }
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+
+  if (saved === 'accept') loadAnalytics();
+  else if (saved !== 'refuse' && banner) banner.hidden = false;
+
+  banner?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-consent-choice]');
+    if (!btn) return;
+    const choice = btn.getAttribute('data-consent-choice');
+    try { localStorage.setItem(KEY, choice); } catch (err) {}
+    banner.hidden = true;
+    if (choice === 'accept') loadAnalytics();
+  });
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    z-index: 40; /* under the header (50) and dialogs */
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    font-size: 0.9rem;
+  }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; }
+  .consent__actions { display: flex; gap: 10px; }
+  .consent__actions .btn { flex: 1; min-height: 40px; font-size: 0.9rem; padding: 6px 12px; }
+  .consent__no { background: transparent; border-color: rgba(255, 255, 255, 0.6); }
+  .consent__no:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--white); }
+
+  @media (min-width: 700px) {
+    .consent {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: min(760px, calc(100% - 24px));
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+    }
+    .consent__actions .btn { flex: 0 0 auto; }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import { about, site } from '../data/site';
+---
+<section class="section about" aria-label="About Don’t Panic Labs">
+  <div class="wrap about__grid">
+    <a href={site.dplUrl} class="about__logo">
+      <img src={about.logo.src} alt={about.logo.alt} width="800" height="416" loading="lazy" decoding="async" />
+    </a>
+    <div>
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { padding-top: 0; }
+  .about__grid { display: grid; gap: 24px; }
+  .about__logo { justify-self: center; }
+  .about__logo img { width: 200px; }
+  .about p { font-size: 1rem; }
+
+  @media (min-width: 900px) {
+    .about__grid { grid-template-columns: 1fr 2fr; gap: 56px; align-items: center; }
+    .about__logo img { width: 260px; }
+    .about p { font-size: 1.05rem; }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+// Sticky header. On the old site the phone header stacked the logo over the
+// button and took about 190px of a phone screen. Here it stays one short row.
+---
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href="/" aria-label="Tenzing home">
+      <img src="/images/tenzing-logo-full-color.png" alt="Tenzing logo" width="500" height="138" />
+    </a>
+    <a class="btn site-header__cta" href="#requestmeeting" data-demo-open>Schedule a Demo</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--white);
+    transition: box-shadow 0.2s;
+  }
+  .site-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: var(--header-h);
+  }
+
+  .site-header__logo { flex: 0 0 auto; display: block; }
+  .site-header__logo img { width: 118px; max-width: none; }
+
+  .site-header__cta {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  /* Very narrow phones (iPhone SE first gen, small Androids) */
+  @media (max-width: 359px) {
+    .site-header__logo img { width: 100px; }
+    .site-header__cta { padding: 6px 10px; font-size: 13px; }
+  }
+
+  @media (min-width: 600px) {
+    .site-header__logo img { width: 150px; }
+    .site-header__cta { font-size: 15px; padding: 8px 18px; }
+  }
+  @media (min-width: 900px) {
+    .site-header__logo img { width: 190px; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

@@ -1,0 +1,77 @@
+---
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/open-sans/400.css';
+import '@fontsource/open-sans/600.css';
+import '@fontsource/open-sans/700.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoModal from '../components/DemoModal.astro';
+import Lightbox from '../components/Lightbox.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(site.ogImage, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover lets the modal use the full screen on notched phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Tenzing" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1500" />
+    <meta property="og:image:height" content="893" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@TenzingTeam" />
+
+    <link rel="icon" href="/images/favicon-32.png" sizes="32x32" />
+    <link rel="icon" href="/images/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <meta name="theme-color" content="#304067" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Tenzing',
+      url: site.url,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description,
+      publisher: { '@type': 'Organization', name: 'Don’t Panic Labs', url: site.dplUrl },
+      offers: [
+        { '@type': 'Offer', name: 'Entry', price: '125', priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Growing', price: '250', priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Business', price: '500', priceCurrency: 'USD' },
+      ],
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <DemoModal />
+    <Lightbox />
+    <CookieConsent gtmId={site.gtmId} ga4Id={site.ga4Id} />
+  </body>
+</html>

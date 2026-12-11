@@ -1,0 +1,194 @@
+---
+import { demo, site } from '../data/site';
+// "Schedule a Demo" opens this dialog with the Calendly scheduler inside.
+// - Calendly's script loads only the first time someone opens the dialog,
+//   so the page itself stays fast.
+// - Phones get a full-screen sheet; the old popup was a narrow box with the
+//   calendar squeezed below the intro text.
+// - Old links to tenzing.team/#requestmeeting still open the dialog.
+---
+<dialog id="requestmeeting" class="demo" aria-labelledby="demo-title" data-demo>
+  <div class="demo__panel">
+    <button type="button" class="demo__close" data-demo-close aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.17 12 2.89 5.71 4.3 4.29l6.29 6.3 6.3-6.3z"/></svg>
+    </button>
+
+    <div class="demo__intro">
+      <h2 id="demo-title" class="visually-hidden">Schedule a Tenzing demo</h2>
+      {demo.paragraphs.map((p) => <p>{p}</p>)}
+      <p class="demo__fallback">
+        Calendar not loading?{' '}
+        <a href={site.calendlyUrl} target="_blank" rel="noopener">Open the scheduler in a new tab</a>.
+      </p>
+    </div>
+
+    <div class="demo__calendar" data-calendly data-url={site.calendlyUrl}>
+      <p class="demo__loading">Loading calendar…</p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .demo {
+    /* Phones: full screen sheet */
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--white);
+    color: var(--text);
+  }
+  .demo::backdrop { background: rgba(20, 28, 48, 0.7); }
+
+  .demo__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: calc(56px + env(safe-area-inset-top)) var(--gutter) calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .demo__close {
+    position: absolute;
+    top: calc(8px + env(safe-area-inset-top));
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .demo__close:hover { background: var(--line); }
+
+  .demo__intro p {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .demo__intro .demo__fallback {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .demo__calendar {
+    flex: 1 0 auto;
+    /* Calendly's phone layout needs about 700px; the panel scrolls if the screen is shorter. */
+    min-height: 700px;
+    margin-inline: calc(var(--gutter) * -1);
+    position: relative;
+  }
+  .demo__calendar :global(.calendly-inline-widget),
+  .demo__calendar :global(iframe) { width: 100%; height: 100%; min-height: 700px; border: 0; }
+  .demo__calendar :global(.demo__loading) { text-align: center; padding: 40px var(--gutter) 0; }
+
+  /* Tablet and desktop: centered box, text beside the calendar */
+  @media (min-width: 760px) {
+    .demo {
+      width: min(960px, 94vw);
+      height: auto;
+      max-height: min(92dvh, 760px);
+      margin: auto;
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .demo__panel {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 24px;
+      height: auto;
+      max-height: min(92dvh, 760px);
+      padding: 40px 32px 24px;
+    }
+    .demo__close { top: 8px; right: 8px; }
+    .demo__intro { padding-top: 12px; }
+    .demo__intro p { font-size: 1.15rem; }
+    .demo__calendar { margin-inline: 0; min-height: 660px; }
+    .demo__calendar :global(.calendly-inline-widget),
+    .demo__calendar :global(iframe) { min-height: 660px; }
+  }
+</style>
+
+<script>
+  const CALENDLY_JS = 'https://assets.calendly.com/assets/external/widget.js';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-demo]');
+  const holder = dialog?.querySelector<HTMLElement>('[data-calendly]');
+  let calendlyLoaded = false;
+
+  function loadCalendly() {
+    if (calendlyLoaded || !holder) return;
+    calendlyLoaded = true;
+    const script = document.createElement('script');
+    script.src = CALENDLY_JS;
+    script.async = true;
+    script.onload = () => {
+      holder.innerHTML = '';
+      // @ts-ignore Calendly is a global from widget.js
+      window.Calendly?.initInlineWidget({ url: holder.dataset.url, parentElement: holder });
+    };
+    script.onerror = () => {
+      holder.innerHTML =
+        '<p class="demo__loading">The calendar could not load. Use the link above to open it in a new tab.</p>';
+    };
+    document.head.appendChild(script);
+  }
+
+  function openDemo() {
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    document.body.classList.add('no-scroll');
+    if (location.hash !== '#requestmeeting') history.replaceState(null, '', '#requestmeeting');
+    loadCalendly();
+    // Track demo opens if analytics is on.
+    // @ts-ignore
+    window.dataLayer?.push({ event: 'demo_open' });
+  }
+
+  function closeDemo() {
+    dialog?.close();
+  }
+
+  dialog?.addEventListener('close', () => {
+    document.body.classList.remove('no-scroll');
+    if (location.hash === '#requestmeeting') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
+
+  // Click on the dark area around the box closes it.
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) closeDemo();
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('[data-demo-open]')) {
+      e.preventDefault();
+      openDemo();
+    } else if (target.closest('[data-demo-close]')) {
+      closeDemo();
+    }
+  });
+
+  // Old links such as tenzing.team/#requestmeeting
+  if (location.hash === '#requestmeeting') openDemo();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#requestmeeting') openDemo();
+  });
+</script>
