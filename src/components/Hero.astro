@@ -28,8 +28,8 @@ import { hero, photoBands } from '../data/site';
     position: relative;
     display: flex;
     flex-direction: column-reverse; /* text first on screen, photo below */
-    /* Matches the top of the photo's sky so the panel and photo blend. */
-    background: linear-gradient(180deg, #4f7fc0 0%, #6f9ad0 100%);
+    /* Sampled from the top edge of the hero photo so the panel flows into the sky. */
+    background: linear-gradient(180deg, #2f659c 0%, #3a79b8 100%);
     color: var(--white);
   }
 
@@ -65,7 +65,7 @@ import { hero, photoBands } from '../data/site';
 
   /* Tablet landscape and desktop: text over the photo. */
   @media (min-width: 900px) {
-    .hero { display: grid; min-height: min(62vw, 880px); background: #4f7fc0; }
+    .hero { display: grid; min-height: min(62vw, 880px); background: #3671ad; }
     .hero__media, .hero__text { grid-area: 1 / 1; }
     .hero__media img { height: 100%; aspect-ratio: auto; object-position: 50% 62%; }
     .hero__text { position: relative; padding: 64px 0 0; text-align: left; align-self: start; }

@@ -6,11 +6,10 @@ The Tenzing marketing site, rebuilt in [Astro](https://astro.build) from the Wor
 
 ```bash
 npm install
-npm run fetch-assets   # downloads the 22 original images from tenzing.team into public/images
 npm run dev            # http://localhost:4321
 ```
 
-`npm run fetch-assets` must run while the WordPress site is still live. Commit the images it downloads, so the repo no longer depends on WordPress.
+The 22 original images from the WordPress site are already in `public/images`. `npm run fetch-assets` downloads them again from the live site if you ever need fresh copies, but only while WordPress is still running.
 
 To build for hosting:
 
